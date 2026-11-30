@@ -1,3 +1,12 @@
+/**
+ * Purpose: Represent a store with customers, items, time, a restock level for all items
+ * and 3 checkout lines, 2 regular and 1 express.
+ * @author: Andre Tenney, Trent Baldwin
+ * @version: 2026.11.30
+ */
+
+import java.lang.StringBuilder;
+
 public class Store
 {
    // D.F.s
@@ -7,12 +16,18 @@ public class Store
    // ADTS
     private ListRA<Item> items;
    // Shopper
-    private ListCDLS<Customer> shoppers;
+    private ListCDLS<Customer> shoppers; //New customers are added at index 0
    // Checkout Lanes
     private QueueSLS<Customer> expressLane;
     private QueueSLS<Customer> regularLane1;
     private QueueSLS<Customer> regularLane2;
+    private int nextCheckoutLine; //Which checkout line should process a customer through. 0 for express, 1 for regularLane1, 2 for regularLane2
 
+    /**
+     * Constructs a new Store object.
+     * @param items The items that the store will sell.
+     * @param restockLevel The restock level for all items in the store.
+     */
     public Store(ListRA<Item> items, int restockLevel){
         this.items = items;
         this.restockLevel = restockLevel;
@@ -21,10 +36,137 @@ public class Store
         expressLane = new QueueSLS<Customer>();
         regularLane1 = new QueueSLS<Customer>();
         regularLane2 = new QueueSLS<Customer>();
+        nextCheckoutLine = 0;
     }
 
+    /**
+     * Simulates a customer entering the store.
+     * @param customer The customer to enter the store
+     * @author Andre Tenney
+     */
+    public void addCustomer(Customer customer)
+    {
+        shoppers.add(0, customer);
+    }
+
+    /**
+     * Returns the customer who has been in the store for the longest amount of time.
+     * @return The customer who has been in the store for the longest amount of time.
+     */
+    public Customer getLongestShoppingCustomer()
+    {
+        return shoppers.remove(shoppers.size() - 1);
+    }
+
+    /**
+     * Places the customer into the shortest checkout line.
+     * If the customer has less than 5 items in their cart and the express lane is not relatively too
+     * long, the customer gets put into the express lane.
+     * @param customer - The customer to be put into a checkout line.
+     * @author Andre Tenney
+     */
+    public void enqueueCustomer(Customer customer)
+    {
+        int numItems = customer.getNumItems();
+
+        QueueSLS<Customer> shortestRegularLine = regularLane1.size() > regularLane2.size() ? regularLane2 : regularLane1;
+
+        if(numItems <= 4 && (expressLane.size() >> 1) < shortestRegularLine.size() ) {
+            expressLane.enqueue(customer);
+        }
+        else {
+            shortestRegularLine.enqueue(customer);
+        }
+    }
+
+    /**
+     * Returns the customer who is next to be checked out at the store.
+     * @return The customer who is next to be checked out at the store.
+     * @author Andre Tenney
+     */
+    public Customer checkoutCustomer()
+    {
+        Customer customer = null;
+
+        for(int i = 0; i < 3 && customer == null; i++) {
+            switch (nextCheckoutLine) {
+                case 0:
+                    customer = expressLane.dequeue();
+                    break;
+                case 1:
+                    customer = regularLane1.dequeue();
+                    break;
+                case 2:
+                    customer = regularLane2.dequeue();
+                    break;
+            }
+            nextCheckoutLine = (nextCheckoutLine + 1) % 3;
+        }
+
+        return customer;
+    }
+
+    /**
+     * Returns a String representation, separated by new lines, of the list of current shoppers shopping in this store.
+     * @return A String representation of the list of current shoppers shopping in this store.
+     * @author Andre Tenney
+     */
+    public String currentShoppersToString()
+    {
+        return shoppers.toString().trim();        
+    }
+
+    /**
+     * Returns a String representation, separated by new lines, of the list of current shoppers at checkout.
+     * @return A String representation of the list of current shoppers at checkout.
+     * @author Andre Tenney
+     */
+    public String checkoutCustomersToString()
+    {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Express Checkout Line Customers:\n").append(expressLane.toString());
+        sb.append("Checkout Line 1 Customers:\n").append(regularLane1.toString());
+        sb.append("Checkout Line 2 Customers:\n").append(regularLane2.toString());
+
+        return sb.toString().trim();
+    }
+
+    /**
+     * Returns a String representation, separated by new lines, of the list of items currently at or below
+     * the store's restock level.
+     * @return A string representation of items in the store currently at or below the store's restock level.
+     * @author Andre Tenney
+     */
+    public String lowStockItemsToString()
+    {
+        StringBuilder sb = new StringBuilder();
+        int size = items.size();
+        for(int i = 0; i < size; i++) {
+            Item item = items.get(i);
+            if(item.getQuantity() <= restockLevel) {
+                sb.append(item.toString()).append("\n");
+            }
+        }
+
+        return sb.toString().trim();
+    }
+
+    /**    (non-Javadoc)
+     * A String containing details about this Store.
+     * @return A String containing details about this Store.
+     * @author Andre Tenney, Trent Baldwin
+     */
     public String toString()
     {
-        return "Customers currently shopping: " + shoppers.size() + "\nCustomers in the express checkout lane: " + expressLane.size() +"\nCustomers in the first regular checkout lane: " + regularLane1.size() + "Customers in the second regular lane: " + regularLane2.size();
+        StringBuilder sb = new StringBuilder();
+        sb.append("Time: ").append(time).append("\n");
+        sb.append("Restock Level: ").append(restockLevel).append("\n");
+        sb.append("Stock Details:\n").append(items.toString());
+        sb.append("Customers currently shopping: ").append(shoppers.size());
+        sb.append("Express Checkout Line Customers:\n").append(expressLane.toString());
+        sb.append("Checkout Line 1 Customers:\n").append(regularLane1.toString());
+        sb.append("Checkout Line 2 Customers:\n").append(regularLane2.toString());
+
+        return sb.toString().trim();
     }
 }

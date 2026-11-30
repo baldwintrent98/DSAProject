@@ -14,16 +14,23 @@ public class QueueSLS<T> implements QueueInterface<T>
 {
     private Node<T> front;
     private Node<T> end;
+    private int numItems;
 
     public QueueSLS()
     {
         front = null;
         end = null;
+        numItems = 0;
     }
 
     public boolean isEmpty()
     {
         return front == null;
+    }
+
+    public int size()
+    {
+        return numItems;
     }
 
     public void enqueue(T newItem) throws QueueException
@@ -37,6 +44,7 @@ public class QueueSLS<T> implements QueueInterface<T>
             end.setNext(item);
             end = item;
         }
+        numItems++;
     }
 
     public T dequeue() throws QueueException
@@ -46,6 +54,7 @@ public class QueueSLS<T> implements QueueInterface<T>
         }
         T result = front.getItem();
         front = front.getNext();
+        numItems--;
         return result;
     }
 
@@ -53,6 +62,7 @@ public class QueueSLS<T> implements QueueInterface<T>
     {
         front = null;
         end = null;
+        numItems = 0;
     }
 
     public T peek() throws QueueException
@@ -68,7 +78,7 @@ public class QueueSLS<T> implements QueueInterface<T>
         StringBuilder sb = new StringBuilder();
         Node<T> curr = front;
         while(curr != null) {
-            sb.append(curr.getItem().toString()).append(" ");
+            sb.append(curr.getItem().toString()).append("\n");
             curr = curr.getNext();
         }
 

@@ -53,7 +53,7 @@ public class ListRA<T> extends ListA<T>
     {
         StringBuilder sb = new StringBuilder();
         for(int i = 0; i < numItems; i++) {
-            sb.append(items[i].toString() + " ");
+            sb.append(items[i].toString() + "\n");
         }
         return sb.toString();
     }

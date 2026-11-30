@@ -177,7 +177,7 @@ public class ListCDLS<T> implements ListInterface<T>
         CNode<T> curr = head;
         for(int i = 0; i < numItems; i++) {
             curr = curr.getBack();
-            sb.append(curr.getItem().toString()).append(" ");
+            sb.append(curr.getItem().toString()).append("\n");
         }
 
         return sb.toString();
