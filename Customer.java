@@ -31,7 +31,12 @@ public class Customer
     public void addItem(Item item)
     {
         cart.add(item);
-    } 
+    }
+    
+    public int getNumItems()
+    {
+        //Returns the sum of the quatities of all items in a shopper's cart
+    }
 
     @Override
     public String toString()
