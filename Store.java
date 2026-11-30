@@ -16,6 +16,11 @@ public class Store
     public Store(ListRA<Item> items, int restockLevel){
         this.items = items;
         this.restockLevel = restockLevel;
+        time = 0;
+
+        expressLane = new QueueSLS<Customer>();
+        regularLane1 = new QueueSLS<Customer>();
+        regularLane2 = new QueueSLS<Customer>();
     }
 
     public String toString()

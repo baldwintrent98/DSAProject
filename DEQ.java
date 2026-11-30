@@ -8,7 +8,11 @@
  * @author: Andre Tenney
  * @version: 2026.10.04
  */
-public class DEQ<T> extends Queue<T> implements ExtendedQueueInterface<T>
+/*
+If we need this then we should keep it, but it has to use the QueueCRAB since the DEQ can't be efficiently
+implemented with the QueueSLS.
+
+public class DEQ<T> extends QueueCRAB<T> implements ExtendedQueueInterface<T>
 {
     public DEQ()
     {
@@ -46,3 +50,4 @@ public class DEQ<T> extends Queue<T> implements ExtendedQueueInterface<T>
         return result;
     }
 }
+*/
