@@ -28,10 +28,13 @@ public class Driver
         while(input != 0) {
             switch(input) {
             case 1:
+                customerEntersStore(store);
                 break;
             case 2:
+                customerPickUpItem(store);
                 break;
             case 3:
+                customerRemovesItem(store);
                 break;
             case 4:
                 customerFinishesShopping(store);
@@ -49,7 +52,8 @@ public class Driver
                 displayLowStockItems(store);
 				break;
 			case 9:
-				break;
+				orderItem(store);
+                break;
             }
 
             System.out.print("\nMake your menu selection now: ");
@@ -90,6 +94,143 @@ public class Driver
         return new Store(items, restockAmount);
     }
 
+    public static void customerEntersStore(Store store)
+    {
+        try {
+            System.out.print("\tEnter the customers name: ");
+            String name = stdin.readLine().trim();
+            System.out.println(name);
+            
+            Customer customer = new Customer(name);
+            store.addCustomer(customer);
+
+            System.out.printf("Customer %s is now shopping around.", name);
+        }catch(Exception e)
+        {
+            System.out.println("Error creating a customer: " + e);
+        }
+    }
+    public static void customerPickUpItem(Store store)
+    {
+        try{
+            System.out.println("These are all of the customers currently shopping:\n" + store.currentShoppersToString());
+            System.out.print("\tEnter name of a customer: ");
+            String name = stdin.readLine().trim();
+            System.out.println(name);
+
+            Customer customer = store.getShopper(name);
+            if ( customer == null )
+            {
+                System.out.printf("Customer by the name of %s is not in the store.\n", name);
+            } else
+            {
+                System.out.println("These are all of the items to choose from.\n" + store.availableItemsToString());
+                System.out.print("\tEnter name of item: ");
+                String itemName = stdin.readLine().trim();
+                System.out.println(itemName);
+
+                Item item = store.getItem(itemName);
+                if ( item == null )
+                {
+                    System.out.printf("Item by the name of %s does not exist here.\n", itemName);
+                } else 
+                {
+                    if (item.getQuantity() < 1)
+                    {
+                        System.out.printf("Ther are no more %s's available.", itemName);
+                    }else if (item.getQuantity() == 1)
+                    {
+                        Item newItem = new Item(item.getName(), 1);
+                        customer.addItem(newItem);
+                        item.setQuantity(0);
+                        store.increaseTime();
+
+                        System.out.printf("The last %s was taken by %s", item.getName(), customer.getName());
+                    } else 
+                    {
+                        System.out.printf("\tHow many out of %s, should go in the cart: ", item.getQuantity());
+                        int quantity = Integer.parseInt(stdin.readLine().trim());
+                        System.out.println(quantity);
+                        if (quantity > 0 && quantity <= item.getQuantity()){//NOTE: a store item is never removed only set to out of stock. (0 quantity)
+                            Item newItem = new Item(item.getName(), quantity); // create a new item to give a separate instance of it to the customer.
+                            customer.addItem(newItem); // add to customer cart (logic handled inside customer class)
+                            item.setQuantity(item.getQuantity() - quantity);// update the stores new stock amount.
+                    
+                            store.increaseTime();
+                            System.out.println(customer.getName() + " Now has " + newItem.getQuantity() + " " + newItem.getName() + " in their cart.");
+                    
+                        }else
+                        {
+                            System.out.println("Invalid Quantity selected");
+                        }
+                    }
+                }
+            }
+        }catch(Exception e)
+        {
+            System.out.println("Error while picking up an item: " + e);
+        }
+    }
+
+    public static void customerRemovesItem(Store store)
+    {
+        try
+        {
+            System.out.println("These are all of the customers currently shopping:\n" + store.currentShoppersToString());
+            System.out.print("\tEnter name of a customer: ");
+            String name = stdin.readLine().trim();
+            System.out.println(name);
+
+            Customer customer = store.getShopper(name);
+            if ( customer == null )
+            {
+                System.out.printf("Customer by the name of %s is not in the store.\n", name);
+            }else if ( customer.getNumItems() == 0 )
+            {
+                System.out.printf("%s has no items to remove.", name);
+            } else
+            {
+                System.out.println(customer);
+                System.out.print("\tSelect an item to remove: ");
+                String itemName = stdin.readLine().trim();
+                System.out.println(itemName);
+
+                Item item = customer.getItem(itemName);
+
+                if ( item == null ) 
+                {
+                    System.out.printf("The item %s is not in %s's cart.\n", itemName, name);
+                } else
+                {
+                    if (item.getQuantity() == 1)
+                    {
+                        customer.removeItem(1, itemName);
+                        System.out.printf("The only %s was removed from %s's cart\n", itemName, name);
+                        store.increaseTime();
+                    }else
+                    {
+                        System.out.printf("\tEnter how many out of %s to remove: ", item.getQuantity());
+                        int quantity = Integer.parseInt(stdin.readLine().trim());
+                        System.out.println(quantity);
+
+                        if (quantity > 0 && quantity <= item.getQuantity())
+                        {
+                            customer.removeItem(quantity, itemName);
+                            System.out.printf("There's %s %s remaining in %s's cart\n", item.getQuantity(), item.getName(), customer.getName());
+                            store.increaseTime();
+                        }else
+                        {
+                            System.out.println("Invalid quantity selected.");
+                        }
+                    }
+                }
+            }
+        }catch(Exception e)
+        {
+            System.out.println("Error removing an item from the cart: " + e);
+        }
+    }
+
     /**
      * Puts the customer who has been in the store the longest into the shortest checkout line.
      * If the customer has 4 or fewer items, they are put into the express checkout line as long
@@ -117,7 +258,7 @@ public class Driver
             System.out.println("There are no customers to checkout!");
         }
         else {
-            System.out.printf("Checked out customer %s! Would you like to shop again? (y/n): ");
+            System.out.printf("Checked out customer %s! Would you like to shop again? (y/n): ", customer.getName());
             if(stdin.readLine().trim().toLowerCase().equals("y")) {
                 //Maybe add time check to see if the store is still open and accepting customers?
                 System.out.printf("Customer %s re-enters the store!%n", customer.getName());
@@ -156,4 +297,43 @@ public class Driver
         System.out.println("Displaying items at or below re-stocking level:");
         System.out.println(store.lowStockItemsToString());
     }
+
+    public static void orderItem(Store store)
+    {
+        try
+        {
+            System.out.print("\tEnter item to re-stock: ");
+            String itemName = stdin.readLine().trim();
+            System.out.println(itemName);
+
+            Item item = store.getItem(itemName);
+            if ( item == null )
+            {
+                System.out.println("This store does not carry that item.");
+            } else
+            {
+                if (item.getQuantity() > store.getRestockLevel())
+                {
+                    System.out.println("This item does not need to be re-stocked yet.");
+                } else 
+                {
+                    System.out.print("\tEnter amount to order: ");
+                    int quantity = Integer.parseInt(stdin.readLine().trim());
+                    System.out.println();
+
+                    if (quantity > 0)
+                    {
+                        item.setQuantity(item.getQuantity() + quantity);
+                        System.out.printf("Ordered %s of the %s. Stock has risen to %s.\n", quantity, item.getName(), item.getQuantity());
+                    } else 
+                    {
+                        System.out.println("Can not order less than 1 of any item.");
+                    }
+                }
+            }
+        }catch(Exception e)
+        {
+            System.out.println("Error ordering an item: " + e);
+        }
+    } 
 }

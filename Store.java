@@ -37,7 +37,26 @@ public class Store
         regularLane1 = new QueueSLS<Customer>();
         regularLane2 = new QueueSLS<Customer>();
         nextCheckoutLine = 0;
+        
+       shoppers = new ListCDLS<Customer>(); 
     }
+
+    public void increaseTime()
+    {
+        time++;
+    }
+
+    public int getTime()
+    {
+        return time;
+    }
+
+
+    public int getRestockLevel()
+    {
+        return restockLevel;
+    }
+    
 
     /**
      * Simulates a customer entering the store.
@@ -47,6 +66,38 @@ public class Store
     public void addCustomer(Customer customer)
     {
         shoppers.add(0, customer);
+    }
+
+    public Customer getShopper(String name)
+    {
+        Customer result = null;
+
+        int size = shoppers.size();
+        for (int i = 0; i < size; i++) // the shoppers ADT must be unordered so we have to sequentially search it.
+        {
+            Customer customer = shoppers.get(i);
+            if(customer.getName().compareTo(name) == 0)
+            {
+                result = customer;
+            }
+        }
+        return result;
+    }
+
+    public Item getItem(String name)
+    {
+        Item result = null;
+
+        int size = items.size();
+        for (int i = 0; i < size; i++)
+        {
+            Item current = items.get(i);
+            if (current.getName().compareTo(name) == 0)
+            {
+                result = current;
+            }
+        }
+        return result;
     }
 
     /**
@@ -104,6 +155,22 @@ public class Store
         }
 
         return customer;
+    }
+
+    public String availableItemsToString()
+    {
+        StringBuilder result = new StringBuilder();
+        int size = items.size();
+        for (int i = 0; i < size; i++)
+        {
+            Item current = items.get(i);
+            if (current.getQuantity() > 0)
+            {
+                result.append(current);
+            }
+        }
+
+        return result.toString();
     }
 
     /**
