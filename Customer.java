@@ -1,23 +1,38 @@
+/**
+ * Purpose: This is a supporting class to simulate information about a customer with a cart of items which is uniquely identified by their name.
+ *
+ * @version 12/1/2026
+ * @author Trent Baldwin
+ */
 public class Customer
 {
     private String name;
     private ListRA<Item> cart;
-
+    
+    //constructor
     public Customer(String name){
         this.name = name;
         this.cart = new ListRA<Item>();
     }
 
+    //getter
     public String getName()
     {
         return name;
     }
-
+    //getter
     public void setName(String name)
     {
         this.name = name;
     }
-
+    /**
+     * Calls search( String key ) - to find a specific item in the customers cart.
+     *
+     * @param String itemName - The item to get
+     * @return Item result - Item object if found, throws exception otherwise
+     * @author Trent Baldwin
+     * @version 12/1/2026
+     */
     public Item getItem(String itemName) throws Exception
     {   
         Item result;
@@ -88,10 +103,11 @@ public class Customer
         return -(low + 1);
     }
     /**
-     * removeItem
+     * removes an item from the customers cart, or lowers the quantity of the item in their cart.
      * @param quantity the integer amount of that item to remove from the cart.
      * @param itemName the item intended to remove.
-     *
+     * @author Trent Baldwin
+     * @version 11/20/2026
      */
     public Item removeItem(int quantity, String itemName) throws Exception
     {
@@ -115,7 +131,13 @@ public class Customer
         }
         return result;
     }
-
+    
+    /**
+     * Puts an item into the customers cart, if it exists already, increases the quantity.
+     * @param Item item - the item to be added
+     * @author Trent Baldwin
+     * @version 12/1/2026
+     */
     public void addItem(Item item)
     {
         int insertIndex = search( item.getName() );
@@ -132,7 +154,12 @@ public class Customer
         }
        
     }
-    
+    /**
+     * Gets the summed quantity of all items in the customers cart.
+     * @return int result - the amount of all items.
+     * @author Trent Baldwin
+     * @version 12/1/2026
+     */
     public int getNumItems()
     {
         int result = 0;
@@ -145,7 +172,12 @@ public class Customer
 
         return result;
     }
-
+    
+    /**
+     * toString representation of the Customer.
+     * @return String the string representation of the Customer.
+     * @author Trent Baldwin
+     */
     @Override
     public String toString()
     {

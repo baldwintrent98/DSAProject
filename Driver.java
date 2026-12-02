@@ -1,15 +1,32 @@
-//import java.lang.BufferedReader;
+/**
+ *DSA Project - Grocery Store
+ *status: In Progress
+ *
+ *@version 12/1/2026
+ *@author Andre Tenney, Trent Baldwin
+ */
+
 import java.io.*;
 
 public class Driver
 {
 	static BufferedReader stdin = new BufferedReader(new InputStreamReader(System.in));
-
+    
+    /**
+     * The main sequence of the program.
+     * @author Andre Tenney, Trent baldwin
+     */
 	public static void main(String[] args) throws IOException
 	{
         Store store = initializeStore();
-        
-		System.out.print("Select from the following menu:" +
+       
+        if (store == null)
+        {
+            System.out.println("Invalid Store Creation...");
+            return;
+        }
+
+		System.out.print("Select from the following menu:\n" +
                          "\t0.  Close the Shopping Center.\n" +
                          "\t1.  Customer enters Shopping Center.\n" +
                          "\t2.  Customer picks an item and places it in the shopping cart.\n" +
@@ -74,9 +91,19 @@ public class Driver
         System.out.print("How many items do you want in the store: ");
         int numItems = Integer.parseInt(stdin.readLine().trim());
         System.out.println(numItems);
+        if (numItems < 1)
+        {
+            System.out.println("The store must sell at least one item.");
+            return null;
+        }
         System.out.print("What is the restock level for all items: ");
         int restockAmount = Integer.parseInt(stdin.readLine().trim());
         System.out.println(restockAmount);
+        if (restockAmount < 0)
+        {
+            System.out.println("The minimum restock level is 0");
+            return null;
+        }
 
         ListRA<Item> items = new ListRA<Item>();
         for(int i = 1; i <= numItems; i++) {
@@ -94,6 +121,12 @@ public class Driver
         return new Store(items, restockAmount);
     }
 
+    /**
+     *Prompts the user for a customer name.
+     *@param Store
+     *@author Trent baldwin
+     *@version 12/1/2026
+     */
     public static void customerEntersStore(Store store)
     {
         try {
@@ -110,6 +143,13 @@ public class Driver
             System.out.println("Error creating a customer: " + e);
         }
     }
+    
+    /**
+     *Prompts the user for a customer name, item name, and quantity to put into a customers cart if quantity is greater than one.
+     *@param Store
+     *@author Trent baldwin
+     *@version 12/1/2026
+     */
     public static void customerPickUpItem(Store store)
     {
         try{
@@ -171,7 +211,12 @@ public class Driver
             System.out.println("Error while picking up an item: " + e);
         }
     }
-
+    /**
+     *Prompts the user for a customer name, item name, and quantity to remove from a customers cart.
+     *@param Store
+     *@author Trent baldwin
+     *@version 12/1/2026
+     */
     public static void customerRemovesItem(Store store)
     {
         try
@@ -297,7 +342,12 @@ public class Driver
         System.out.println("Displaying items at or below re-stocking level:");
         System.out.println(store.lowStockItemsToString());
     }
-
+    
+    /**
+     * Increases the quantity of a store item
+     * @param Store - the store containing items.
+     * @author Trent Baldwin
+     */
     public static void orderItem(Store store)
     {
         try

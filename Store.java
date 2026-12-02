@@ -27,6 +27,7 @@ public class Store
      * Constructs a new Store object.
      * @param items The items that the store will sell.
      * @param restockLevel The restock level for all items in the store.
+     * @author Andre Tenney, Trent Baldwin
      */
     public Store(ListRA<Item> items, int restockLevel){
         this.items = items;
@@ -40,23 +41,43 @@ public class Store
         
        shoppers = new ListCDLS<Customer>(); 
     }
-
+    /**
+     * Increases the time passed in the store.
+     * @author Trent Baldwin
+     */
     public void increaseTime()
     {
         time++;
     }
-
+    
     public int getTime()
-    {
+    {//getter
         return time;
     }
 
-
     public int getRestockLevel()
-    {
+    {//getter
         return restockLevel;
     }
     
+    /**
+     * Grabs the current stock of all items in the store.
+     * @return int - The count of all items.
+     * @author Trent Baldwin
+     */
+    public int currentStockTotal()
+    {
+        int result = 0;
+
+        int size = items.size();
+        for (int i = 0; i < size; i++)
+        {
+            Item item = items.get(i);
+            result += item.getQuantity();
+        }
+
+        return result;
+    }
 
     /**
      * Simulates a customer entering the store.
@@ -67,7 +88,12 @@ public class Store
     {
         shoppers.add(0, customer);
     }
-
+    /**
+     * Searches for specific shoppers by name.
+     * @param String name - The name of the customer to return
+     * @return Customer result - The customer object if found, null if not found
+     * @author Trent baldwin
+     */
     public Customer getShopper(String name)
     {
         Customer result = null;
@@ -83,7 +109,12 @@ public class Store
         }
         return result;
     }
-
+    /**
+     * Searches for a specific item in the store's items ListRA.
+     * @param String name - The name of the item to be returned.
+     * @return Item result - the item object, null if not found.
+     * @author Trent Baldwin
+     */
     public Item getItem(String name)
     {
         Item result = null;
@@ -103,6 +134,7 @@ public class Store
     /**
      * Returns the customer who has been in the store for the longest amount of time.
      * @return The customer who has been in the store for the longest amount of time.
+     * @author Andre Tenney
      */
     public Customer getLongestShoppingCustomer()
     {
@@ -156,7 +188,11 @@ public class Store
 
         return customer;
     }
-
+    /**
+     * Simulates all of the items which are available to be sold.
+     * @return String result - The string representation of all of the items available for purchase(stock over 0)
+     * @author Trent Baldwin
+     */
     public String availableItemsToString()
     {
         StringBuilder result = new StringBuilder();
@@ -166,7 +202,7 @@ public class Store
             Item current = items.get(i);
             if (current.getQuantity() > 0)
             {
-                result.append(current);
+                result.append(current + " ");
             }
         }
 
