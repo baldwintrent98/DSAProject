@@ -59,7 +59,20 @@ public class Store
     {//getter
         return restockLevel;
     }
-    
+   
+    public int getTotalShoppers()
+    {
+        return shoppers.size();
+    }
+
+    public int getLineLength()
+    {
+        int result = 0;
+        result += expressLane.size();
+        result += regularLane1.size();
+        result += regularLane2.size(); 
+        return result;
+    }
     /**
      * Grabs the current stock of all items in the store.
      * @return int - The count of all items.
@@ -174,13 +187,22 @@ public class Store
         for(int i = 0; i < 3 && customer == null; i++) {
             switch (nextCheckoutLine) {
                 case 0:
-                    customer = expressLane.dequeue();
+                    if (expressLane.size() > 0)
+                    {
+                        customer = expressLane.dequeue();
+                    }
                     break;
                 case 1:
-                    customer = regularLane1.dequeue();
+                    if (regularLane1.size() > 0)
+                    {
+                        customer = regularLane1.dequeue();
+                    }
                     break;
                 case 2:
-                    customer = regularLane2.dequeue();
+                    if (regularLane2.size() > 0)
+                    {
+                        customer = regularLane2.dequeue();
+                    }
                     break;
             }
             nextCheckoutLine = (nextCheckoutLine + 1) % 3;
@@ -244,13 +266,18 @@ public class Store
     {
         StringBuilder sb = new StringBuilder();
         int size = items.size();
+        boolean noItems = true;
         for(int i = 0; i < size; i++) {
             Item item = items.get(i);
             if(item.getQuantity() <= restockLevel) {
                 sb.append(item.toString()).append("\n");
+                noItems = false;
             }
         }
-
+        if (noItems == true)
+        {
+            sb.append("There are no items below the restock level.\n");
+        }
         return sb.toString().trim();
     }
 

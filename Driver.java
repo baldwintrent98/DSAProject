@@ -152,6 +152,11 @@ public class Driver
      */
     public static void customerPickUpItem(Store store)
     {
+        if ( store.getTotalShoppers() == 0 )
+        {
+            System.out.println("No one is currently shopping.");
+            return;
+        }
         try{
             System.out.println("These are all of the customers currently shopping:\n" + store.currentShoppersToString());
             System.out.print("\tEnter name of a customer: ");
@@ -219,6 +224,11 @@ public class Driver
      */
     public static void customerRemovesItem(Store store)
     {
+        if ( store.getTotalShoppers() == 0 )
+        {
+            System.out.println("No one is currently shopping.");
+            return;
+        }
         try
         {
             System.out.println("These are all of the customers currently shopping:\n" + store.currentShoppersToString());
@@ -285,6 +295,11 @@ public class Driver
      */
     public static void customerFinishesShopping(Store store)
     {
+        if ( store.getTotalShoppers() == 0 )
+        {
+            System.out.println("No one is currently shopping.");
+            return;
+        }
         Customer customer = store.getLongestShoppingCustomer();
         store.enqueueCustomer(customer);
         System.out.printf("Customer %s enters a checkout line.%n", customer.getName());
@@ -298,6 +313,11 @@ public class Driver
      */
     public static void checkoutCustomer(Store store) throws IOException
     {
+        if ( store.getLineLength() == 0 ) // getLineLength gets the length for all lines and sums them.
+        {
+            System.out.println("No one is currently in line.");
+            return;
+        }
         Customer customer = store.checkoutCustomer();
         if(customer == null) {
             System.out.println("There are no customers to checkout!");
@@ -307,7 +327,7 @@ public class Driver
             if(stdin.readLine().trim().toLowerCase().equals("y")) {
                 //Maybe add time check to see if the store is still open and accepting customers?
                 System.out.printf("Customer %s re-enters the store!%n", customer.getName());
-            }
+            }// Trent: this still needs requeueing into the shoppers queue.
         }
     }
     
@@ -318,6 +338,11 @@ public class Driver
      */
     public static void displayCurrentShopperInfo(Store store)
     {
+        if ( store.getTotalShoppers() == 0 )
+        {
+            System.out.println("No one is currently shopping.");
+            return;
+        }
         System.out.println("Displaying current shopper info.");
         System.out.println(store.currentShoppersToString());
     }
@@ -329,6 +354,11 @@ public class Driver
      */
     public static void displayCustomersAtCheckout(Store store)
     {
+        if ( store.getLineLength() == 0 ) // getLineLength gets the length for all lines and sums them.
+        {
+            System.out.println("No one is currently in line.");
+            return;
+        }
         System.out.println("Displaying customers at checkout.");
         System.out.println(store.checkoutCustomersToString());
     }
