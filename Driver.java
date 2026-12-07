@@ -326,8 +326,10 @@ public class Driver
             System.out.printf("Checked out customer %s! Would you like to shop again? (y/n): ", customer.getName());
             if(stdin.readLine().trim().toLowerCase().equals("y")) {
                 //Maybe add time check to see if the store is still open and accepting customers?
+                customer.emptyCart();
+                store.addCustomer(customer);
                 System.out.printf("Customer %s re-enters the store!%n", customer.getName());
-            }// Trent: this still needs requeueing into the shoppers queue.
+            }
         }
     }
     

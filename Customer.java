@@ -131,6 +131,15 @@ public class Customer
         }
         return result;
     }
+
+    /**
+     * Removes all items from this customer's shopping cart.
+     * @author Andre Tenney
+     */
+    public void emptyCart()
+    {
+        cart.removeAll();
+    }
     
     /**
      * Puts an item into the customers cart, if it exists already, increases the quantity.
