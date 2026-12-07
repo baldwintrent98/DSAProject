@@ -183,7 +183,6 @@ public class Store
     public Customer checkoutCustomer()
     {
         Customer customer = null;
-
         for(int i = 0; i < 3 && customer == null; i++) {
             switch (nextCheckoutLine) {
                 case 0:

@@ -55,6 +55,11 @@ public class QueueSLS<T> implements QueueInterface<T>
         T result = front.getItem();
         front = front.getNext();
         numItems--;
+
+        if(front == null) {
+            end = null;
+        }
+        
         return result;
     }
 
