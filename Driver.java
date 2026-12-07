@@ -324,7 +324,9 @@ public class Driver
         }
         else {
             System.out.printf("Checked out customer %s! Would you like to shop again? (y/n): ", customer.getName());
-            if(stdin.readLine().trim().toLowerCase().equals("y")) {
+            String answer = stdin.readLine().trim();
+            System.out.println(answer);
+            if(answer.toLowerCase().equals("y")) {
                 //Maybe add time check to see if the store is still open and accepting customers?
                 customer.emptyCart();
                 store.addCustomer(customer);
