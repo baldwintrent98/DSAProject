@@ -147,14 +147,24 @@ public class Driver
     public static void customerEntersStore(Store store)
     {
         try {
-            System.out.print("\tEnter the customers name: ");
-            String name = stdin.readLine().trim();
-            System.out.println(name);
+            boolean done = false;
+            String name = "";
+            do {
+                System.out.print("\tEnter the customers name: ");
+                name = stdin.readLine().trim();
+                System.out.println(name);
 
-            Customer customer = new Customer(name);
-            store.addCustomer(customer);
+                if(store.getShopper(name) == null) {
+                    Customer customer = new Customer(name);
+                    store.addCustomer(customer);
+                    done = true;
+                }
+                else {
+                    System.out.printf("Customer %s already is in store!%n", name);
+                }
+            } while(!done);
 
-            System.out.printf("Customer %s is now shopping around.", name);
+            System.out.printf("Customer %s is now shopping around.%n", name);
         } catch(Exception e)
         {
             System.out.println("Error creating a customer: " + e);
@@ -176,7 +186,7 @@ public class Driver
             return;
         }
         try {
-            System.out.println("These are all of the customers currently shopping:\n" + store.currentShoppersToString());
+            //System.out.println("These are all of the customers currently shopping:\n" + store.currentShoppersToString());
             System.out.print("\tEnter name of a customer: ");
             String name = stdin.readLine().trim();
             System.out.println(name);
@@ -187,7 +197,7 @@ public class Driver
                 System.out.printf("Customer by the name of %s is not in the store.\n", name);
             } else
             {
-                System.out.println("These are all of the items to choose from.\n" + store.availableItemsToString());
+                //System.out.println("These are all of the items to choose from.\n" + store.availableItemsToString());
                 System.out.print("\tEnter name of item: ");
                 String itemName = stdin.readLine().trim();
                 System.out.println(itemName);
@@ -200,7 +210,7 @@ public class Driver
                 {
                     if (item.getQuantity() < 1)
                     {
-                        System.out.printf("Ther are no more %s's available.", itemName);
+                        System.out.printf("Ther are no more %s's available.%n", itemName);
                     } else if (item.getQuantity() == 1)
                     {
                         Item newItem = new Item(item.getName(), 1);
@@ -208,7 +218,7 @@ public class Driver
                         item.setQuantity(0);
                         store.increaseTime();
 
-                        System.out.printf("The last %s was taken by %s", item.getName(), customer.getName());
+                        System.out.printf("The last %s was taken by %s%n", item.getName(), customer.getName());
                     } else
                     {
                         //System.out.printf("\tHow many out of %s, should go in the cart: ", item.getQuantity());
@@ -221,7 +231,7 @@ public class Driver
                             item.setQuantity(item.getQuantity() - quantity);// update the stores new stock amount.
 
                             store.increaseTime();
-                            System.out.println(customer.getName() + " Now has " + newItem.getQuantity() + " " + newItem.getName() + " in their cart.");
+                            System.out.println(customer.getName() + " Now has " + customer.getNumItemQuantites() + " items in their cart.");
 
                         } else
                         {
@@ -251,7 +261,7 @@ public class Driver
         }
         try
         {
-            System.out.println("These are all of the customers currently shopping:\n" + store.currentShoppersToString());
+            //System.out.println("These are all of the customers currently shopping:\n" + store.currentShoppersToString());
             System.out.print("\tEnter name of a customer: ");
             String name = stdin.readLine().trim();
             System.out.println(name);
@@ -260,7 +270,7 @@ public class Driver
             if ( customer == null )
             {
                 System.out.printf("Customer by the name of %s is not in the store.\n", name);
-            } else if ( customer.getNumItems() == 0 )
+            } else if ( customer.getNumItemQuantites() == 0 )
             {
                 System.out.printf("%s has no items to remove.", name);
             } else
@@ -301,11 +311,12 @@ public class Driver
                     }
                 }
                 */
-                try{
+                try {
                     customer.removeItem();
+                    store.increaseTime();
                     System.out.println("Successfully removed an item.");
                 }
-                catch(Exception e){
+                catch(Exception e) {
                     System.out.println(e);
                 }
             }
@@ -432,23 +443,17 @@ public class Driver
                 System.out.println("This store does not carry that item.");
             } else
             {
-                if (item.getQuantity() > store.getRestockLevel())
+                System.out.print("\tEnter amount to order: ");
+                int quantity = Integer.parseInt(stdin.readLine().trim());
+                System.out.println();
+
+                if (quantity > 0)
                 {
-                    System.out.println("This item does not need to be re-stocked yet.");
+                    item.setQuantity(item.getQuantity() + quantity);
+                    System.out.printf("Ordered %s of the %s. Stock has risen to %s.\n", quantity, item.getName(), item.getQuantity());
                 } else
                 {
-                    System.out.print("\tEnter amount to order: ");
-                    int quantity = Integer.parseInt(stdin.readLine().trim());
-                    System.out.println();
-
-                    if (quantity > 0)
-                    {
-                        item.setQuantity(item.getQuantity() + quantity);
-                        System.out.printf("Ordered %s of the %s. Stock has risen to %s.\n", quantity, item.getName(), item.getQuantity());
-                    } else
-                    {
-                        System.out.println("Can not order less than 1 of any item.");
-                    }
+                    System.out.println("Can not order less than 1 of any item.");
                 }
             }
         } catch(Exception e)

@@ -154,7 +154,7 @@ public class Customer
      * @throws Exception if there are no items in the cart
      * @author Andre Tenney
      */
-    public void removeItem() throws Exception{
+    public void removeItem() throws Exception {
         if(cart.size() == 0) {
             throw new Exception("There are no items to remove!");
         }
@@ -210,7 +210,7 @@ public class Customer
      * @author Trent Baldwin
      * @version 12/1/2026
      */
-    public int getNumItems()
+    public int getNumItemQuantites()
     {
         int result = 0;
         int size = cart.size();
@@ -221,6 +221,15 @@ public class Customer
         }// this gets the total quantity of items in the cart.
 
         return result;
+    }
+
+    /**
+     * Returns the number of items separatly added to a customer's cart.
+     * @return the number of Item objects in a customer's cart.
+     * @author Andre Tenney
+     */
+    public int getNumItems() {
+        return cart.size();
     }
 
     /**
