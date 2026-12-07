@@ -190,6 +190,15 @@ public class Customer
         this.time += 1;
     }
 
+    public int getTime()
+    {
+        return time;
+    }
+
+    public void setTime(int newTime)
+    {
+        this.time = newTime;
+    }
     /**
      * Gets the summed quantity of all items in the customers cart.
      * @return int result - the amount of all items.

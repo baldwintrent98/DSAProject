@@ -339,6 +339,7 @@ public class Driver
                     customer.emptyCart();
                     store.addCustomer(customer);
                     System.out.printf("Customer %s re-enters the store!%n", customer.getName());
+                    customer.setTime(0);
                 }
             }
         }
@@ -375,12 +376,6 @@ public class Driver
         System.out.println("Displaying customers at checkout.");
         System.out.println(store.checkoutCustomersToString());
     }
-
-    /**
-     * Displays info about items at or below the store's desired restock level.
-     * @param store The store containing items
-     * @author Andre Tenney
-     */
     public static void displayLowStockItems(Store store) {
         System.out.println("Displaying items at or below re-stocking level:");
         System.out.println(store.lowStockItemsToString());
