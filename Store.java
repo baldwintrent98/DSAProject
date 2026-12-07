@@ -1,23 +1,22 @@
+import java.lang.StringBuilder;
+
 /**
  * Purpose: Represent a store with customers, items, time, a restock level for all items
  * and 3 checkout lines, 2 regular and 1 express.
  * @author: Andre Tenney, Trent Baldwin
  * @version: 2026.11.30
  */
-
-import java.lang.StringBuilder;
-
 public class Store
 {
-   // D.F.s
+    // D.F.s
     private int restockLevel;
     private int time;
 
-   // ADTS
+    // ADTS
     private ListRA<Item> items;
-   // Shopper
+    // Shopper
     private ListCDLS<Customer> shoppers; //New customers are added at index 0
-   // Checkout Lanes
+    // Checkout Lanes
     private QueueSLS<Customer> expressLane;
     private QueueSLS<Customer> regularLane1;
     private QueueSLS<Customer> regularLane2;
@@ -29,7 +28,7 @@ public class Store
      * @param restockLevel The restock level for all items in the store.
      * @author Andre Tenney, Trent Baldwin
      */
-    public Store(ListRA<Item> items, int restockLevel){
+    public Store(ListRA<Item> items, int restockLevel) {
         this.items = items;
         this.restockLevel = restockLevel;
         time = 0;
@@ -38,8 +37,8 @@ public class Store
         regularLane1 = new QueueSLS<Customer>();
         regularLane2 = new QueueSLS<Customer>();
         nextCheckoutLine = 0;
-        
-       shoppers = new ListCDLS<Customer>(); 
+
+        shoppers = new ListCDLS<Customer>();
     }
     /**
      * Increases the time passed in the store.
@@ -49,17 +48,17 @@ public class Store
     {
         time++;
     }
-    
+
     public int getTime()
-    {//getter
+    {   //getter
         return time;
     }
 
     public int getRestockLevel()
-    {//getter
+    {   //getter
         return restockLevel;
     }
-   
+
     public int getTotalShoppers()
     {
         return shoppers.size();
@@ -70,7 +69,7 @@ public class Store
         int result = 0;
         result += expressLane.size();
         result += regularLane1.size();
-        result += regularLane2.size(); 
+        result += regularLane2.size();
         return result;
     }
     /**
@@ -101,9 +100,10 @@ public class Store
     {
         shoppers.add(0, customer);
     }
+
     /**
      * Searches for specific shoppers by name.
-     * @param String name - The name of the customer to return
+     * @param name - The name of the customer to return
      * @return Customer result - The customer object if found, null if not found
      * @author Trent baldwin
      */
@@ -122,9 +122,10 @@ public class Store
         }
         return result;
     }
+
     /**
      * Searches for a specific item in the store's items ListRA.
-     * @param String name - The name of the item to be returned.
+     * @param name - The name of the item to be returned.
      * @return Item result - the item object, null if not found.
      * @author Trent Baldwin
      */
@@ -185,24 +186,24 @@ public class Store
         Customer customer = null;
         for(int i = 0; i < 3 && customer == null; i++) {
             switch (nextCheckoutLine) {
-                case 0:
-                    if (expressLane.size() > 0)
-                    {
-                        customer = expressLane.dequeue();
-                    }
-                    break;
-                case 1:
-                    if (regularLane1.size() > 0)
-                    {
-                        customer = regularLane1.dequeue();
-                    }
-                    break;
-                case 2:
-                    if (regularLane2.size() > 0)
-                    {
-                        customer = regularLane2.dequeue();
-                    }
-                    break;
+            case 0:
+                if (expressLane.size() > 0)
+                {
+                    customer = expressLane.dequeue();
+                }
+                break;
+            case 1:
+                if (regularLane1.size() > 0)
+                {
+                    customer = regularLane1.dequeue();
+                }
+                break;
+            case 2:
+                if (regularLane2.size() > 0)
+                {
+                    customer = regularLane2.dequeue();
+                }
+                break;
             }
             nextCheckoutLine = (nextCheckoutLine + 1) % 3;
         }
@@ -237,7 +238,7 @@ public class Store
      */
     public String currentShoppersToString()
     {
-        return shoppers.toString().trim();        
+        return shoppers.toString().trim();
     }
 
     /**
