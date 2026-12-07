@@ -6,8 +6,13 @@ Store Class
 ListRA<Item> <1>
 This will represent the items that are available for purchase at the store. An item could be selected in any order, and while the number of items is specified at the beginning of the program. It is not far-fetched to assume that there may be an option in the future to release a new product into the store. Quick access and scalability.
 
-ListCDLS<Customer> <1>
-This will represent the shoppers in the store. To keep order, the first shopper will always be in the first index and will always be removed from the first position. Also ListCDLS is the most efficient list for getting to both ends of the list. We use a ListCDLS over a Queue since we need to access shoppers in the middle of the list when selecting which customer is adding an item to their cart. This does mean we compromise on customers who arrive in the middle of the list.
+ListRA<Customer> <1>
+This will represent the shoppers in the store. To keep order, the first
+shopper will always be in the largest index and will always be removed from
+the last position. Also ListRA is the most efficient list for getting to both
+ends of the list. We use a ListRA because we expect a very frequent operation
+will be picking up and removing items, to avoid doing a very large number of
+traversals in a linked structure we are using direct index access.
 
 QueueSLS<Customer> <3>
 This will represent the checkout lanes in the store. The lanes will need to process customers in order. They will also need to be rotated through, so there will be three of them.
@@ -82,7 +87,7 @@ The Item class will function as a way to identify and interact with the store an
 Store–
 The store class will hold the bulk of the information including info about its shoppers, its items, stock level, and it;s checkout lanes.
 int restockingLevel - the desired minimum amount of an item that the store should have and be restocked to.
-ListCDLS<Customer> shoppers- a list of customers
+ListRA<Customer> shoppers- a list of customers
 ListRA<Item> items - a list of items the store has in stock or out of stock.
 QueueSLS<Customer> expressLane, regularLane1, regularLane2 - These 3 queues will represent the checkout lanes
 int time - represents the time passed in the store.

@@ -15,7 +15,7 @@ public class Store
     // ADTS
     private ListRA<Item> items;
     // Shopper
-    private ListCDLS<Customer> shoppers; //New customers are added at index 0
+    private ListRA<Customer> shoppers; //New customers are added at index 0
     // Checkout Lanes
     private QueueSLS<Customer> expressLane;
     private QueueSLS<Customer> regularLane1;
@@ -31,14 +31,13 @@ public class Store
     public Store(ListRA<Item> items, int restockLevel) {
         this.items = items;
         this.restockLevel = restockLevel;
-        time = 0;
 
         expressLane = new QueueSLS<Customer>();
         regularLane1 = new QueueSLS<Customer>();
         regularLane2 = new QueueSLS<Customer>();
         nextCheckoutLine = 0;
 
-        shoppers = new ListCDLS<Customer>();
+        shoppers = new ListRA<Customer>();
     }
     /**
      * Increases the time passed in the store.
@@ -46,7 +45,11 @@ public class Store
      */
     public void increaseTime()
     {
-        time++;
+        int size = shoppers.size();
+        for (int i = 0; i < size; i++)
+        {
+            shoppers.get(i).incrementTime();
+        }
     }
 
     public int getTime()

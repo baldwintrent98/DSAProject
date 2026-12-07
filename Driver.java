@@ -263,7 +263,7 @@ public class Driver
                     {
                         customer.removeItem(1, itemName);
                         System.out.printf("The only %s was removed from %s's cart\n", itemName, name);
-                        store.increaseTime();
+                        customer.incrementTime();
                     } else
                     {
                         System.out.printf("\tEnter how many out of %s to remove: ", item.getQuantity());

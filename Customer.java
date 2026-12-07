@@ -8,6 +8,7 @@ public class Customer
 {
     private String name;
     private ListRA<Item> cart;
+    private int time; // their duration of time spent in the store.
 
     /**
      * Constructs a new Customer object with an empty cart
@@ -16,6 +17,7 @@ public class Customer
     public Customer(String name) {
         this.name = name;
         this.cart = new ListRA<Item>();
+        this.time = 0;
     }
 
     /**
@@ -179,6 +181,16 @@ public class Customer
     }
 
     /**
+     * Increases the customers time spent in the Store.
+     *
+     * @author Trent Baldwin
+     */
+    public void incrementTime()
+    {
+        this.time += 1;
+    }
+
+    /**
      * Gets the summed quantity of all items in the customers cart.
      * @return int result - the amount of all items.
      * @author Trent Baldwin
@@ -205,6 +217,6 @@ public class Customer
     @Override
     public String toString()
     {
-        return "Customer: " + name + " has a cart with " + cart.size() + " items\n" + cart;
+        return "Customer: " + name + " has a cart with " + cart.size() + " items, they have been here for " + time + " minutes.\n" + cart;
     }
 }
