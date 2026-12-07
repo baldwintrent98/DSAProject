@@ -330,10 +330,16 @@ public class Driver
             String answer = stdin.readLine().trim();
             System.out.println(answer);
             if(answer.toLowerCase().equals("y")) {
-                //Maybe add time check to see if the store is still open and accepting customers?
-                customer.emptyCart();
-                store.addCustomer(customer);
-                System.out.printf("Customer %s re-enters the store!%n", customer.getName());
+                if(store.getShopper(customer.getName()) != null) {
+                    System.out.println("Sorry, there already exists a shopper with your name." + 
+                            "\nIt is store policy to not let you in for this reason."
+                    );
+                }
+                else {
+                    customer.emptyCart();
+                    store.addCustomer(customer);
+                    System.out.printf("Customer %s re-enters the store!%n", customer.getName());
+                }
             }
         }
     }

@@ -39,6 +39,7 @@ public class Store
 
         shoppers = new ListRA<Customer>();
     }
+
     /**
      * Increases the time passed in the store.
      * @author Trent Baldwin
@@ -57,16 +58,28 @@ public class Store
         return time;
     }
 
+    /**
+     * Accesses the restock level field of this Store
+     * @return The minimum amount of an item that the store wants to have in stock.
+     */
     public int getRestockLevel()
     {   //getter
         return restockLevel;
     }
 
+    /**
+     * Returns the number of customers currently shopping.
+     * @return The number of customers currently shopping.
+     */
     public int getTotalShoppers()
     {
         return shoppers.size();
     }
 
+    /**
+     * Returns the total amount of customers in line.
+     * @return The total amount of customers in line.
+     */
     public int getLineLength()
     {
         int result = 0;
@@ -75,6 +88,7 @@ public class Store
         result += regularLane2.size();
         return result;
     }
+
     /**
      * Grabs the current stock of all items in the store.
      * @return int - The count of all items.
@@ -171,7 +185,8 @@ public class Store
 
         QueueSLS<Customer> shortestRegularLine = regularLane1.size() > regularLane2.size() ? regularLane2 : regularLane1;
 
-        if(numItems <= 4 && (expressLane.size() >> 1) < shortestRegularLine.size() ) {
+        //The expressLane.size() == 0 is so that if all lines are empty and the customer has under 5 items, the go into the express lane.
+        if(numItems <= 4 && ((expressLane.size() >> 1) < shortestRegularLine.size() || expressLane.size() == 0)) {
             expressLane.enqueue(customer);
         }
         else {
@@ -284,7 +299,7 @@ public class Store
         return sb.toString().trim();
     }
 
-    /**    (non-Javadoc)
+    /**
      * A String containing details about this Store.
      * @return A String containing details about this Store.
      * @author Andre Tenney, Trent Baldwin
