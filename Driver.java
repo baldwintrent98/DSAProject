@@ -37,10 +37,17 @@ public class Driver
                          "\t7.  Print info about customers in checkout lines.\n" +
                          "\t8.  Print info about items at or below re-stocking level.\n" +
                          "\t9.  Reorder an item.\nMake your menu selection now: ");
-
-
-        int input = Integer.parseInt(stdin.readLine().trim());
-        System.out.println(input);
+        int input = -1;
+        String userInput = "";
+        userInput = stdin.readLine().trim();
+        try {
+            input = Integer.parseInt(userInput);
+            System.out.println(input);
+        }
+        catch(Exception e) {
+            input = -1;
+            System.out.println("Invalid input of: " + userInput);
+        }
 
         while(input != 0) {
             switch(input) {
@@ -74,8 +81,15 @@ public class Driver
             }
 
             System.out.print("\nMake your menu selection now: ");
-            input = Integer.parseInt(stdin.readLine().trim());
-            System.out.println(input);
+            userInput = stdin.readLine().trim();
+            try {
+                input = Integer.parseInt(userInput);
+                System.out.println(input);
+            }
+            catch(Exception e) {
+                input = -1;
+                System.out.println("Invalid input of: " + userInput);
+            }
         }
         System.out.println("Exiting program...Good Bye");
 
@@ -331,15 +345,14 @@ public class Driver
             System.out.println(answer);
             if(answer.toLowerCase().equals("y")) {
                 if(store.getShopper(customer.getName()) != null) {
-                    System.out.println("Sorry, there already exists a shopper with your name." + 
-                            "\nIt is store policy to not let you in for this reason."
-                    );
+                    System.out.println("Sorry, there already exists a shopper with your name." +
+                                       "\nIt is store policy to not let you in for this reason."
+                                      );
                 }
                 else {
                     customer.emptyCart();
                     store.addCustomer(customer);
                     System.out.printf("Customer %s re-enters the store!%n", customer.getName());
-                    customer.setTime(0);
                 }
             }
         }
@@ -376,6 +389,12 @@ public class Driver
         System.out.println("Displaying customers at checkout.");
         System.out.println(store.checkoutCustomersToString());
     }
+
+    /**
+     * Displays info about items at or below the store's desired restock level.
+     * @param store The store containing items
+     * @author Andre Tenney
+     */
     public static void displayLowStockItems(Store store) {
         System.out.println("Displaying items at or below re-stocking level:");
         System.out.println(store.lowStockItemsToString());
