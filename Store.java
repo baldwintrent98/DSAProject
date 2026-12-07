@@ -10,7 +10,6 @@ public class Store
 {
     // D.F.s
     private int restockLevel;
-    private int time;
 
     // ADTS
     private ListRA<Item> items;
@@ -51,11 +50,6 @@ public class Store
         {
             shoppers.get(i).incrementTime();
         }
-    }
-
-    public int getTime()
-    {   //getter
-        return time;
     }
 
     /**
@@ -307,7 +301,6 @@ public class Store
     public String toString()
     {
         StringBuilder sb = new StringBuilder();
-        sb.append("Time: ").append(time).append("\n");
         sb.append("Restock Level: ").append(restockLevel).append("\n");
         sb.append("Stock Details:\n").append(items.toString());
         sb.append("Customers currently shopping: ").append(shoppers.size());
