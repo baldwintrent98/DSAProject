@@ -132,7 +132,10 @@ public class Driver
             items.add(i - 1, item);
         }
 
-        return new Store(items, restockAmount);
+        System.out.print("Please select the checkout line that should check out customers first (regular1/regular2/express): ");
+        String startLine = stdin.readLine().trim();
+
+        return new Store(items, restockAmount, startLine);
     }
 
     /**
@@ -208,9 +211,10 @@ public class Driver
                         System.out.printf("The last %s was taken by %s", item.getName(), customer.getName());
                     } else
                     {
-                        System.out.printf("\tHow many out of %s, should go in the cart: ", item.getQuantity());
-                        int quantity = Integer.parseInt(stdin.readLine().trim());
-                        System.out.println(quantity);
+                        //System.out.printf("\tHow many out of %s, should go in the cart: ", item.getQuantity());
+                        //int quantity = Integer.parseInt(stdin.readLine().trim());
+                        //System.out.println(quantity);
+                        int quantity = 1;
                         if (quantity > 0 && quantity <= item.getQuantity()) { //NOTE: a store item is never removed only set to out of stock. (0 quantity)
                             Item newItem = new Item(item.getName(), quantity); // create a new item to give a separate instance of it to the customer.
                             customer.addItem(newItem); // add to customer cart (logic handled inside customer class)
@@ -261,6 +265,7 @@ public class Driver
                 System.out.printf("%s has no items to remove.", name);
             } else
             {
+                /*
                 System.out.println(customer);
                 System.out.print("\tSelect an item to remove: ");
                 String itemName = stdin.readLine().trim();
@@ -294,6 +299,14 @@ public class Driver
                             System.out.println("Invalid quantity selected.");
                         }
                     }
+                }
+                */
+                try{
+                    customer.removeItem();
+                    System.out.println("Successfully removed an item.");
+                }
+                catch(Exception e){
+                    System.out.println(e);
                 }
             }
         } catch(Exception e)

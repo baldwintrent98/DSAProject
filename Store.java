@@ -27,14 +27,23 @@ public class Store
      * @param restockLevel The restock level for all items in the store.
      * @author Andre Tenney, Trent Baldwin
      */
-    public Store(ListRA<Item> items, int restockLevel) {
+    public Store(ListRA<Item> items, int restockLevel, String startLine) {
         this.items = items;
         this.restockLevel = restockLevel;
 
         expressLane = new QueueSLS<Customer>();
         regularLane1 = new QueueSLS<Customer>();
         regularLane2 = new QueueSLS<Customer>();
-        nextCheckoutLine = 0;
+
+        if(startLine.equals("regular1")) {
+            nextCheckoutLine = 1;
+        }
+        else if(startLine.equals("regular2")) {
+            nextCheckoutLine = 2;
+        }
+        else if(startLine.equals("express")) {
+            nextCheckoutLine = 0;
+        }
 
         shoppers = new ListRA<Customer>();
     }

@@ -28,7 +28,7 @@ public class Customer
     {
         return name;
     }
-    
+
     /**
      * Mutates the name field.
      * @param name The new name of the customer.
@@ -150,6 +150,20 @@ public class Customer
     }
 
     /**
+     * Removes the last item in the list of this shopper.
+     * @throws Exception if there are no items in the cart
+     * @author Andre Tenney
+     */
+    public void removeItem() throws Exception{
+        if(cart.size() == 0) {
+            throw new Exception("There are no items to remove!");
+        }
+        else {
+            cart.remove(cart.size() - 1);
+        }
+    }
+
+    /**
      * Removes all items from this customer's shopping cart.
      * @author Andre Tenney
      */
@@ -190,15 +204,6 @@ public class Customer
         this.time += 1;
     }
 
-    public int getTime()
-    {
-        return time;
-    }
-
-    public void setTime(int newTime)
-    {
-        this.time = newTime;
-    }
     /**
      * Gets the summed quantity of all items in the customers cart.
      * @return int result - the amount of all items.
